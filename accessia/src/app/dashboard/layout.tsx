@@ -1,6 +1,6 @@
-
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/auth";
+import Sidebar from "./Sidebar";
 
 export default async function DashboardLayout({
     children,
@@ -13,5 +13,10 @@ export default async function DashboardLayout({
         redirect("/login");
     }
 
-    return <>{children}</>;
+    return (
+        <div className="flex min-h-screen flex-1 flex-col bg-gray-100 lg:flex-row">
+            <Sidebar />
+            <div className="min-w-0 flex-1">{children}</div>
+        </div>
+    );
 }
