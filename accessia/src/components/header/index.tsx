@@ -1,10 +1,12 @@
 import Link from "next/link";
 
+import { isAdmin } from "@/lib/auth";
 import { obterUsuarioAutenticado } from "@/lib/sessao-usuario";
 import { BotaoSair } from "./botao-sair";
 
 export async function Header() {
     const usuario = await obterUsuarioAutenticado();
+    const admin = await isAdmin();
 
     return (
         <header className="flex px-2 py-4 bg-zinc-900 text-white">
@@ -33,9 +35,11 @@ export async function Header() {
                             <Link href="/recompensas">Recompensas</Link>
                         </li>
 
-                        <li>
-                            <Link href="/dashboard">Dashboard</Link>
-                        </li>
+                        {admin && (
+                            <li>
+                                <Link href="/dashboard">Dashboard</Link>
+                            </li>
+                        )}
 
                         {usuario ? (
                             <>
